@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Opportunity AI — inteligência para encontrar oportunidades.">
+<title>Opportunity AI — Descubra oportunidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--panel:#0d1a2b;--panel2:#11223a;--blue:#176bff;--cyan:#25bfff;--white:#f5f8ff;--muted:#91a2bb;--line:rgba(151,181,225,.13);--green:#20d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,rgba(23,107,255,.2),transparent 38%),var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:248px;padding:28px 18px;border-right:1px solid var(--line);background:rgba(5,14,27,.76);display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 34px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;box-shadow:0 0 25px #176bff55}.logo svg{width:22px}.brand-name{font-size:15px;font-weight:800;letter-spacing:.3px}.brand-name span{color:var(--cyan)}
+.nav-label{font-size:10px;color:#657994;font-weight:800;letter-spacing:1.5px;padding:0 12px 10px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#9aabc2;text-align:left;padding:12px;border-radius:11px;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:650}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#176bff25,transparent);color:white}.nav button.active{box-shadow:inset 2px 0 var(--cyan)}.ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.upgrade{background:linear-gradient(145deg,#142e53,#101d31);border:1px solid #2d5b9a66;padding:16px;border-radius:15px;margin-bottom:18px}.upgrade strong{font-size:13px}.upgrade p{font-size:11px;color:var(--muted);line-height:1.5}.upgrade button{width:100%;border:0;background:var(--blue);color:white;border-radius:9px;padding:10px;font-weight:800;font-size:11px}
+.profile{border-top:1px solid var(--line);padding:17px 7px 0;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#193b67;display:grid;place-items:center;color:#8fdcff;font-weight:800}.profile small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+main{margin-left:248px;width:calc(100% - 248px);padding:34px clamp(20px,4vw,58px) 70px;max-width:1600px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(25px,3vw,35px);margin:8px 0 6px;letter-spacing:-1.3px}.sub{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:10px;align-items:center}.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#0c1929;color:white}
+.primary{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,var(--blue),#258aff);color:white;font-size:12px;font-weight:800;box-shadow:0 8px 24px #176bff33}.primary:hover{filter:brightness(1.12)}
+.searchbox{display:flex;align-items:center;gap:12px;background:#0c1a2b;border:1px solid #25476e;border-radius:15px;padding:7px 8px 7px 17px;max-width:850px;margin-bottom:26px;box-shadow:0 15px 45px #0002}.searchbox span{color:var(--cyan);font-size:19px}.searchbox input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:13px;padding:10px 0}.searchbox input::placeholder{color:#7286a2}.searchbox button{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:28px}.stat,.panel,.opportunity{background:linear-gradient(145deg,#0e1d30,#0b1727);border:1px solid var(--line);border-radius:16px}.stat{padding:17px}.stat-label{font-size:11px;color:var(--muted)}.stat-value{font-size:25px;font-weight:800;margin:9px 0 4px;letter-spacing:-1px}.stat-foot{font-size:10px;color:var(--green)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}.section-head h2{font-size:16px;margin:0}.section-head a{font-size:11px;color:var(--cyan);text-decoration:none}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr);gap:15px}.opps{display:grid;gap:12px}.opportunity{padding:17px;display:flex;justify-content:space-between;gap:16px;transition:.2s}.opportunity:hover{border-color:#2879df88;transform:translateY(-2px)}.tag{display:inline-flex;padding:5px 8px;border-radius:6px;background:#176bff20;color:#70baff;font-size:9px;font-weight:800;letter-spacing:.5px}.opportunity h3{font-size:14px;margin:10px 0 6px}.opportunity p{font-size:11px;line-height:1.6;color:var(--muted);margin:0;max-width:520px}.score{min-width:65px;text-align:center;border-left:1px solid var(--line);padding-left:15px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.score strong{font-size:22px;color:var(--green)}.score small{font-size:9px;color:var(--muted)}
+.panel{padding:18px}.panel h3{font-size:13px;margin:0 0 5px}.panel .muted{font-size:10px;color:var(--muted)}.trend{margin-top:18px;display:flex;align-items:end;gap:8px;height:112px;padding:0 4px 4px;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(0deg,#176bff,#25bfff);border-radius:5px 5px 2px 2px;opacity:.8;min-width:8px}.trend-labels{display:flex;justify-content:space-between;color:#6e819d;font-size:9px;margin-top:8px}.assistant{margin-top:14px;background:linear-gradient(135deg,#112d50,#0e1b2d);border:1px solid #2b5b9566;border-radius:15px;padding:17px}.assistant-head{display:flex;gap:10px;align-items:center}.spark{width:31px;height:31px;border-radius:10px;background:#176bff33;color:var(--cyan);display:grid;place-items:center}.assistant p{font-size:11px;line-height:1.6;color:#b4c5dc}.assistant button{border:1px solid #3a74b8;background:#176bff20;color:#a9d9ff;border-radius:8px;padding:9px 11px;font-size:10px;font-weight:800}
+.disclaimer{font-size:10px;color:#71849e;margin-top:18px;line-height:1.5}
+.mobile-nav{display:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:#142944;border:1px solid #2d5b8b;color:white;padding:12px 17px;border-radius:10px;font-size:12px;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.sidebar{width:215px}main{margin-left:215px;width:calc(100% - 215px);padding:28px 22px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{display:none}main{margin:0;width:100%;padding:25px 17px 100px}.top{margin-bottom:26px}.top-actions .primary{display:none}.top h1{font-size:26px}.sub{font-size:11px}.searchbox{padding-left:12px}.searchbox button{padding:10px 12px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.opportunity{padding:14px}.opportunity p{font-size:10px}.score{min-width:55px;padding-left:10px}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 7px calc(9px + env(safe-area-inset-bottom));background:rgba(7,17,31,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around}.mobile-nav button{background:none;border:0;color:#8396b0;font-size:9px;display:grid;justify-items:center;gap:4px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--cyan)}.section-head{margin-top:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 17 10 5l4 8 2-4 4 8M7 17h13"/></svg></div><div class="brand-name">OPPORTUNITY <span>AI</span></div></div>
+ <div class="nav-label">PLATAFORMA</div>
+ <nav class="nav">
+  <button class="active" data-section="Visão geral"><span class="ico">⌂</span>Visão geral</button>
+  <button data-section="Descobrir oportunidades"><span class="ico">⌕</span>Descobrir oportunidades</button>
+  <button data-section="Tendências de mercado"><span class="ico">⌁</span>Tendências de mercado</button>
+  <button data-section="Minhas oportunidades"><span class="ico">◇</span>Minhas oportunidades</button>
+  <button data-section="Meus negócios"><span class="ico">▣</span>Meus negócios</button>
+ </nav>
+ <div class="side-bottom">
+  <div class="upgrade"><strong>Desbloqueie mais inteligência</strong><p>Relatórios avançados e monitoramento contínuo com o Premium.</p><button onclick="notify('Planos Premium serão ativados em uma próxima etapa.')">Conhecer Premium ↗</button></div>
+  <div class="profile"><div class="avatar">O</div><div><b style="font-size:11px">Meu espaço</b><small>Plano gratuito · demonstração</small></div></div>
+ </div>
+</aside>
+<main>
+ <header class="top">
+  <div><div class="eyebrow">INTELIGÊNCIA DE MERCADO</div><h1>Encontre sua próxima oportunidade.</h1><div class="sub">Decisões melhores começam com inteligência.</div></div>
+  <div class="top-actions"><button class="icon-btn" title="Notificações" onclick="notify('Você ainda não tem notificações.')">♧</button><button class="primary" onclick="notify('Seu perfil será configurado na próxima etapa.')">Personalizar análise ↗</button></div>
+ </header>
+ <form class="searchbox" id="searchForm"><span>⌕</span><input id="searchInput" placeholder="Ex.: negócios promissores no setor de alimentação..." aria-label="Pesquisar oportunidades"><button class="primary">Analisar mercado ↗</button></form>
+ <section class="stats">
+  <div class="stat"><div class="stat-label">Oportunidades mapeadas</div><div class="stat-value">1.248</div><div class="stat-foot">↗ Painel demonstrativo</div></div>
+  <div class="stat"><div class="stat-label">Setores em crescimento</div><div class="stat-value">18</div><div class="stat-foot">↗ Painel demonstrativo</div></div>
+  <div class="stat"><div class="stat-label">Baixo investimento</div><div class="stat-value">326</div><div class="stat-foot">↗ Painel demonstrativo</div></div>
+  <div class="stat"><div class="stat-label">Mercados monitorados</div><div class="stat-value">42</div><div class="stat-foot">↗ Painel demonstrativo</div></div>
+ </section>
+ <div class="section-head"><h2>Oportunidades em destaque</h2><a href="#" onclick="notify('A lista completa será conectada à inteligência de mercado.');return false">Explorar todas ↗</a></div>
+ <div class="content-grid">
+  <div class="opps">
+   <article class="opportunity"><div><span class="tag">SERVIÇOS · BRASIL</span><h3>Automação de atendimento para pequenos negócios</h3><p>Possibilidade de oferecer soluções simples de atendimento e agendamento para empresas locais. Avaliar demanda regional e concorrência.</p></div><div class="score"><strong>87</strong><small>OAI Score*</small></div></article>
+   <article class="opportunity"><div><span class="tag">TECNOLOGIA · GLOBAL</span><h3>Ferramentas de IA para profissionais autônomos</h3><p>Produtos especializados que reduzem tarefas administrativas em nichos profissionais. Potencial depende de validação com usuários.</p></div><div class="score"><strong>82</strong><small>OAI Score*</small></div></article>
+   <article class="opportunity"><div><span class="tag">COMÉRCIO · BRASIL</span><h3>Recommerce de equipamentos recondicionados</h3><p>Revenda com curadoria, garantia e rastreabilidade em categorias específicas. Atenção à logística e ao controle de qualidade.</p></div><div class="score"><strong>79</strong><small>OAI Score*</small></div></article>
+  </div>
+  <div>
+   <div class="panel"><h3>Movimento dos mercados</h3><div class="muted">Visual ilustrativo de atividade por período</div><div class="trend"><div class="bar" style="height:35%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:42%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:77%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:92%"></div></div><div class="trend-labels"><span>SEM 1</span><span>SEM 2</span><span>SEM 3</span><span>SEM 4</span></div></div>
+   <div class="assistant"><div class="assistant-head"><div class="spark">✧</div><div><b style="font-size:12px">OAI Assistant</b><div class="muted">Seu copiloto de oportunidades</div></div></div><p>Investigue mercados, compare modelos de negócio e transforme ideias em próximos passos.</p><button onclick="notify('O chat OAI será conectado ao OAI Core na próxima etapa.')">Conversar com a Opportunity AI ↗</button></div>
+  </div>
+ </div>
+ <p class="disclaimer">*Interface demonstrativa. Números, gráficos, pontuações e oportunidades exibidos nesta versão são exemplos ilustrativos, não dados de mercado verificados. A inteligência real será conectada nas próximas etapas.</p>
+</main>
+</div>
+<nav class="mobile-nav">
+ <button class="active" data-section="Visão geral"><span>⌂</span>Início</button>
+ <button data-section="Descobrir oportunidades"><span>⌕</span>Descobrir</button>
+ <button data-section="Tendências de mercado"><span>⌁</span>Tendências</button>
+ <button data-section="Minhas oportunidades"><span>◇</span>Salvos</button>
+ <button data-section="Meus negócios"><span>▣</span>Negócios</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const toast=document.getElementById('toast');let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim();notify(q?'Pesquisa preparada: "'+q+'". A conexão com dados reais e IA será implementada na próxima etapa.':'Digite um mercado ou ideia para analisar.')});
+document.querySelectorAll('[data-section]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-section]').forEach(x=>x.classList.remove('active'));document.querySelectorAll('[data-section="'+btn.dataset.section+'"]').forEach(x=>x.classList.add('active'));if(btn.dataset.section!=='Visão geral')notify('A seção "'+btn.dataset.section+'" será implementada na próxima etapa.')}))
+</script>
+</body>
+</html>
